@@ -13,7 +13,7 @@ The Dynamic Expression API relies on a simple [expression language](#expression-
 
 # Dynamic Expression API
 
-The Dynamic Expression API is brought into scope by using (importing) the `System.Linq.Dynamic` namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source:
+The Dynamic Expression API is brought into scope by using (importing) the `System.Linq.Dynamic.Core` namespace. Below is an example of applying the Dynamic Expression API to a LINQ to SQL data source:
 
 ```csharp
 var query = db.Customers
@@ -26,25 +26,10 @@ Note that expressions in the query are strings that could have been dynamically 
 
 # The ParseLambda Methods
 
-The `System.Linq.Dynamic.DynamicExpression` class defines the following overloaded `ParseLambda` methods for dynamically parsing and creating lambda expressions:
+The `System.Linq.Dynamic.Core.DynamicExpressionParser` class defines the following overloaded `ParseLambda` methods for dynamically parsing and creating lambda expressions:
 
 ```csharp
-public static LambdaExpression ParseLambda(ParameterExpression[] parameters, 
-                                           Type resultType,
-                                           string expression,
-                                           params object[] values);
-```
-
-```csharp
-public static LambdaExpression ParseLambda(Type argumentType,
-                                           Type resultType,
-                                           string expression,
-                                           params object[] values);
-```
-
-```csharp
-public static Expression ParseLambda(string expression, 
-                                     params object[] values);
+public static LambdaExpression ParseLambda([CanBeNull] Type resultType, string expression, params object[] values)
 ```
 
 The [first](#ParseLambda1) `ParseLambda` overload parses a lambda expression with the given parameters and expression body and returns an `Expression` instance representing 
@@ -54,7 +39,7 @@ the result. If the `resultType` parameter is non-null it specifies the required 
 ```csharp
 ParameterExpression x = Expression.Parameter(typeof(int), "x");  
 ParameterExpression y = Expression.Parameter(typeof(int), "y");  
-LambdaExpression e = DynamicExpression.ParseLambda(new ParameterExpression[] { x, y }, null, "(x + y) * 2");
+LambdaExpression e = DynamicExpressionParser.ParseLambda(new ParameterExpression[] { x, y }, null, "(x + y) * 2");
 ```
 
 The above example creates and assigns an `Expression<Func<int, int, int>>` instance to `e` representing the expression `(x + y) * 2`. If a required result type is specified, as in:
@@ -72,7 +57,7 @@ first `ParseLambda` overload with a `parameters` argument containing a single `P
 given by the unnamed parameter can be referenced in whole using the keyword `it`.
 
 ```csharp
-LambdaExpression e = DynamicExpression.ParseLambda(  
+LambdaExpression e = DynamicExpressionParser.ParseLambda(  
     typeof(Customer), typeof(bool),  
     "City = @0 and Orders.Count >= @1",  
     "London", 10);
@@ -90,7 +75,7 @@ Expression e = DynamicExpression.ParseLambda("City = @0 and Orders.Count >= @1",
 
 # The Parse Method
 
-The `System.Linq.Dynamic.DynamicExpression` class defines the following method for parsing and creating expression tree fragments:
+The `System.Linq.Dynamic.Core.DynamicExpression` class defines the following method for parsing and creating expression tree fragments:
 
 ```csharp
 public static Expression Parse(Type resultType, string expression, params object[] values);
@@ -129,7 +114,7 @@ An identifier that references a substitution value is processed as follows:
 
 # Dynamic Data Classes
 
-A data class is a class that contains only data members. The `System.Linq.Dynamic.DynamicExpression` class defines the following methods for dynamically creating data classes:
+A data class is a class that contains only data members. The `System.Linq.Dynamic.Core.DynamicExpression` class defines the following methods for dynamically creating data classes:
 
 ```csharp
 public static Type CreateClass(params DynamicProperty[] properties);
@@ -144,7 +129,7 @@ with an identical sequence of properties has already been created, the `System.T
 
 Data classes implement private instance variables and read/write property accessors for the specified properties. Data classes also override the `Equals` and `GetHashCode` members to implement by-value equality.
 
-Data classes are created in an in-memory assembly in the current application domain. All data classes inherit from `System.Linq.Dynamic.DynamicClass` and are given automatically 
+Data classes are created in an in-memory assembly in the current application domain. All data classes inherit from `System.Linq.Dynamic.Core.DynamicClass` and are given automatically 
 generated names that should be considered private (the names will be unique within the application domain but not across multiple invocations of the application). Note that once created, 
 a data class stays in memory for the lifetime of the current application domain. There is currently no way to unload a dynamically created data class.
 
@@ -170,7 +155,7 @@ Console.WriteLine(obj);
 
 # IQueryable Extension Methods
 
-The `System.Linq.Dynamic.DynamicQueryable` class implements the following extension methods for dynamically querying objects that implement the `IQueryable<T>` interface:
+The `System.Linq.Dynamic.Core.DynamicQueryable` class implements the following extension methods for dynamically querying objects that implement the `IQueryable<T>` interface:
 
 ```csharp
 public static IQueryable Where(this IQueryable source, string predicate, params object[] values);
@@ -231,7 +216,7 @@ The above example orders a sequence of products by ascending category name and, 
 
 # The ParseException Class
 
-The Dynamic Expression API reports parsing errors using the `System.Linq.Dynamic.ParseException` class. The `Position` property of the `ParseException` class gives the character index 
+The Dynamic Expression API reports parsing errors using the `System.Linq.Dynamic.Core.ParseException` class. The `Position` property of the `ParseException` class gives the character index 
 in the expression string at which the parsing error occurred.
 
 # Expression Language
