@@ -32,7 +32,7 @@ The `System.Linq.Dynamic.Core.DynamicExpressionParser` class defines the followi
 public static LambdaExpression ParseLambda([CanBeNull] Type resultType, string expression, params object[] values)
 ```
 
-The [first](#ParseLambda1) `ParseLambda` overload parses a lambda expression with the given parameters and expression body and returns an `Expression` instance representing 
+The `ParseLambda` overload parses a lambda expression with the given parameters and expression body and returns an `Expression` instance representing 
 the result. If the `resultType` parameter is non-null it specifies the required result type for the expression. The `values` parameter supplies zero or more 
 [substitution values](#substitution-Values) that may be referenced in the expression:
 
@@ -72,33 +72,6 @@ but is statically typed to that exact type:
 ```csharp
 Expression e = DynamicExpression.ParseLambda("City = @0 and Orders.Count >= @1", "London", 10);
 ```
-
-# The Parse Method
-
-The `System.Linq.Dynamic.Core.DynamicExpression` class defines the following method for parsing and creating expression tree fragments:
-
-```csharp
-public static Expression Parse(Type resultType, string expression, params object[] values);
-```
-
-The `Parse` method parses the given expression and returns an expression tree. If the `resultType` parameter is non-null it specifies the required result type of the expression.
-The `values` parameter supplies zero or more [substitution values](#substitution-values) that may be referenced in the expression.
-
-Unlike the `ParseLambda` methods, the `Parse` method returns an "unbound" expression tree fragment. The following example uses `Parse` to produce the same result as a [previous example](#LambdaExample1):
-
-```csharp
-ParameterExpression x = Expression.Parameter(typeof(int), "x");  
-ParameterExpression y = Expression.Parameter(typeof(int), "y");  
-
-Dictionary symbols = new Dictionary();  
-symbols.Add("x", x);  
-symbols.Add("y", y);  
-
-Expression body = DynamicExpression.Parse(null, "(x + y) * 2", symbols);  
-LambdaExpression e = Expression.Lambda(body, new ParameterExpression[] { x, y });
-```
-
-Note the use of a `Dictionary<string, object>` to provide a dictionary of named [substitution values](#substitution-values) that can be referenced in the expression.
 
 # Substitution Values
 
