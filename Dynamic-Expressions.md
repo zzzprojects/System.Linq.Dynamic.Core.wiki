@@ -2,8 +2,7 @@
 
 Database applications frequently rely on "Dynamic SQL" — queries that are constructed at run-time through program logic. The LINQ infrastructure supports similar capabilities 
 through dynamic construction of expression trees using the classes in the `System.Linq.Expressions` namespace. Expression trees are an appropriate abstraction for a variety 
-of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#dynamic-expression-api) extends the core LINQ API with that 
-capability. The API is located in the `Dynamic.cs` source file and provides:
+of scenarios, but for others a string-based representation may be more convenient. The [Dynamic Expression API](#dynamic-expression-api) extends the core LINQ API with that capability.
 
 - Dynamic parsing of strings to produce expression trees (the [ParseLambda](#the-parselambda-methods) and [Parse](#the-parse-method) methods)
 - Dynamic creation of “Data Classes” (the [CreateClass](#dynamic-data-classes) methods)
@@ -17,9 +16,9 @@ The Dynamic Expression API is brought into scope by using (importing) the `Syste
 
 ```csharp
 var query = db.Customers
-              .Where("City == @0 and Orders.Count >= @1", "London", 10)
-              .OrderBy("CompanyName")
-              .Select("new(CompanyName as Name, Phone)");
+    .Where("City == @0 and Orders.Count >= @1", "London", 10)
+    .OrderBy("CompanyName")
+    .Select("new(CompanyName as Name, Phone)");
 ```
 
 Note that expressions in the query are strings that could have been dynamically constructed at run-time.
@@ -347,8 +346,9 @@ In the table, `x`, `y`, and `z` denote expressions, `T` denotes a [type](#_Types
 | Relational | `x <= y` | Less than or equal. Supported for all [primitive types](#_Predefined_types) except `Boolean`, `Object` and `Guid`. |
 | Relational | `x >= y` | Greater than or equal. Supported for all [primitive types](#_Predefined_types) except `Boolean`, `Object` and `Guid`. |
 | Logical AND | `x && y` <br/> `x and y` | Logical AND. Operands must be of type `Boolean`. |
-| Logical OR | `x || y` <br/> `x or y` | Logical OR. Operands must be of type `Boolean`. |
+| Logical OR | `x \|\| y` <br/> `x or y` | Logical OR. Operands must be of type `Boolean`. |
 | Conditional | `x ? y : z` | Evaluates `y` if `x` is `true`, evaluates `z` if `x` is `false`. |
+| Null Coalescing| `x ?? y` | Evaluates `x` if `x` is not null else evaluates `y`. |
 
 
 ## Method and Constructor Invocations
