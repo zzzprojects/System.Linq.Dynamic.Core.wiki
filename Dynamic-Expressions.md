@@ -330,7 +330,7 @@ In the table, `x`, `y`, and `z` denote expressions, `T` denotes a [type](#_Types
 | Primary | `new(...)` | [Data object initializer](#_Data_Object_Initializer). This construct can be used to perform dynamic projections. |
 | Primary | `it` | [Current instance](#_Current_Instance). In contexts where members of a current object are implicitly in scope, `it` is used to refer to the entire object itself. |
 | Primary | `x(...)` | [Dynamic lambda invocation](#_Dynamic_Expression_Invocation). Used to reference another dynamic lambda expression. |
-| Primary | `np(x)` | Null Propagating expression. Will expand `it.Rel.Id` to `it!=null && it.Rel!=null ? it.Rel.Id : null`. |
+| Primary | `np(x)` | Null Propagating expression. Will expand `it.Rel.Id` to `it != null && it.Rel != null ? it.Rel.Id : null`. |
 | Primary | `np(x, y)` | Null Propagating expression with default value specified. Will expand `it.Rel.Id` to `it != null && it.Rel != null ? it.Rel.Id : y`. |
 | Primary | `iif(x, y, z)` | Conditional expression. Alternate syntax for `x ? y : z`. |
 | Unary | `-x` | Negation. Supported types are `Int32`, `Int64`, `Decimal`, `Single`, and `Double`. |
