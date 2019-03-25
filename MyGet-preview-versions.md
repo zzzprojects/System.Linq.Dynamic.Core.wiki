@@ -3,7 +3,7 @@ CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Micro
 
 ## Configuration in VS 2017
 ### Add Feed
-![MyGet config](http://i67.tinypic.com/34tbjf4.png)
+![MyGet config](http://i67.tinypic.com/of3j10.png)
 
 1. Click the wheel
 2. Add a new feed
@@ -13,7 +13,7 @@ CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Micro
 ### Use Feed to select NuGet
 Now you can use the preview NuGet in your application
 
-![MyGet Use](http://i66.tinypic.com/vaut4.png)
+![MyGet Use](http://i64.tinypic.com/1zxnr09.png)
 
 5. Switch the feed
 6. Select the version you want to use
