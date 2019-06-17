@@ -19,8 +19,11 @@ This is the configuration class for System.Linq.Dynamic.Core, which provides the
 - `UseParameterizedNamesInDynamicQuery`: Use Parameterized Names in generated dynamic SQL query. Default set to false. See also [entity-framework-dynamic-queries-and-parameterization](See https://github.com/graeme-hill/gblog/blob/master/source_content/articles/2014.139_entity-framework-dynamic-queries-and-parameterization.mkd)
 - `AllowNewToEvaluateAnyType`: Allows the New() keyword to evaluate any available Type. Default value is false.
 - `RenameParameterExpression`: Renames the (Typed)ParameterExpression empty Name to a the correct supplied name from `it`. Default value is false.
-- `CustomTypeProvider`: todo
-- `ExpressionPromoter`: todo
+- `DisableMemberAccessToIndexAccessorFallback`: By default when a member is not found in a type and the type has a string based index accessor it will be parsed as an index accessor. Use this flag to disable this behaviour and have parsing fail when parsing an expression where a member access on a non existing member happens. Default value is false.
+- `ResolveTypesBySimpleName`: By default finding types by a simple name is not supported. Use this flag to use the CustomTypeProvider to resolve types by a simple name like "Employee" instead of "MyDatabase.Entities.Employee". Note that a first matching type is returned and this functionality needs to scan all types from all assemblies, so use with caution. Default value is false.
+- `SupportEnumerationsFromSystemNamespace`: Support enumeration-types from the System namespace in mscorlib. An example could be "StringComparison". Default value is true.
+- `DateTimeIsParsedAsUTC`: By default DateTime (like 'Fri, 10 May 2019 11:03:17 GMT') is parsed as local time. Use this flag to parse all DateTime strings as UTC. Default value is false.
+
 
 This can be used like:
 ``` c#
