@@ -1,7 +1,7 @@
 # MyGet
 CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Microsoft.EntityFrameworkCore.DynamicLinq` are available at this feed: https://www.myget.org/F/system-linq-dynamic-core/api/v3/index.json 
 
-## Configuration in VS 2017
+## Configuration in VS 2017 / VS 2019
 ### Add Feed
 ![MyGet config](http://i67.tinypic.com/of3j10.png)
 
