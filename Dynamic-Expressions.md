@@ -65,11 +65,11 @@ LambdaExpression e = DynamicExpressionParser.ParseLambda(
 The above example creates and assigns an `Expression` instance to `e`. Note that `City` and `Orders` are members of `Customer` that are automatically in scope. Also note the use of 
 [substitution values](#_Substitution_Values) to supply the constant values `"London"` and `10`.
 
-The [third](#ParseLambda3) `ParseLambda` overload is a genericly typed version of the second overload. The example below produces the same `Expression` instance as the example above, 
+The [third](#ParseLambda3) `ParseLambda` overload is a generic typed version of the second overload. The example below produces the same `Expression` instance as the example above, 
 but is statically typed to that exact type:
 
 ```csharp
-Expression e = DynamicExpression.ParseLambda("City = @0 and Orders.Count >= @1", "London", 10);
+Expression e = DynamicExpressionParser.ParseLambda(ParsingConfig.Default, true, "City = @0 and Orders.Count >= @1", "London", 10);
 ```
 
 # Substitution Values
@@ -412,8 +412,8 @@ of `System.Linq.Expressions.LambdaExpression`, followed by an argument list. The
 The following parses two separate dynamic lambda expressions and then combines them in a predicate expression through dynamic lambda invocations:
 
 ```csharp
-Expression<Func<Customer, bool>> e1 =  DynamicExpression.ParseLambda<Customer, bool>("City = \"London\"");
-Expression<Func<Customer, bool>> e2 =  DynamicExpression.ParseLambda<Customer, bool>("Orders.Count >= 10");
+Expression<Func<Customer, bool>> e1 = DynamicExpressionParser.ParseLambda<Customer, bool>(ParsingConfig.Default, true, "City = \"London\"");
+Expression<Func<Customer, bool>> e2 = DynamicExpressionParser.ParseLambda<Customer, bool>(ParsingConfig.Default, true, "Orders.Count >= 10");
 IQueryable<Customer> query =  db.Customers.Where("@0(it) and @1(it)", e1, e2);
 ```
 
@@ -421,7 +421,7 @@ It is of course possible to combine static and dynamic lambda expressions in thi
 
 ```csharp
 Expression<Func<Customer, bool>> e1 = c => c.City == "London";
-Expression<Func<Customer, bool>> e2 = DynamicExpression.ParseLambda<Customer, bool>("Orders.Count >= 10");
+Expression<Func<Customer, bool>> e2 = DynamicExpressionParser.ParseLambda<Customer, bool>(ParsingConfig.Default, true, "Orders.Count >= 10");
 IQueryable<Customer> query = db.Customers.Where("@0(it) and @1(it)", e1, e2);
 ```
 
