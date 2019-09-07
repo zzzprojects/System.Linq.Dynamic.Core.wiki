@@ -12,14 +12,15 @@ public class MyCustomTypeProvider : DefaultDynamicLinqCustomTypeProvider {
 
 Now assign this custom provider to the configuration like:
 ``` c#
-ParsingConfig.Default.CustomTypeProvider = new MyCustomTypeProvider();
+var config = ParsingConfig.Default;
+config.CustomTypeProvider = new MyCustomTypeProvider();
 ```
 
 And call you query like:
 ``` c#
 var OSName = (XName)"OS";
 var query = XmlSource.Elements().AsQueryable()
-                .Select("new (Attribute(XName.Get(\"IP\")).Value as IP, Element(@0).Value as OS)", OSName);
+                .Select(config, "new (Attribute(XName.Get(\"IP\")).Value as IP, Element(@0).Value as OS)", OSName);
 ```
 
 More details can be found at:
