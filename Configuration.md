@@ -17,7 +17,7 @@ This is the configuration class for System.Linq.Dynamic.Core, which provides the
 
 - `AreContextKeywordsEnabled`: Determines if the context keywords (it, parent, and root) are valid and usable inside a Dynamic Linq string expression. Does not affect the usability of the equivalent context symbols ($, ^ and ~). Default value is true.
 
-- `CustomTypeProvider`: todo
+- `CustomTypeProvider`: See https://github.com/StefH/System.Linq.Dynamic.Core/wiki/CustomTypeProvider
 
 - `DateTimeIsParsedAsUTC`: By default DateTime (like 'Fri, 10 May 2019 11:03:17 GMT') is parsed as local time. Use this flag to parse all DateTime strings as UTC. Default value is false.
 
