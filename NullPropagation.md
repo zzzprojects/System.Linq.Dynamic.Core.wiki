@@ -25,3 +25,5 @@ In case you want to supply a default value, this looks like:
 ``` c#
 var customers = queryable.Where("np(Location.Name, \"unknown\") == \"test\"");
 ```
+
+**NOTE** : This does (yet) only work for properties!
