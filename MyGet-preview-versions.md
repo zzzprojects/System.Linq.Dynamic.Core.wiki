@@ -1,9 +1,9 @@
 # MyGet
 CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Microsoft.EntityFrameworkCore.DynamicLinq` are available at this feed: https://www.myget.org/F/system-linq-dynamic-core/api/v3/index.json 
 
-## Configuration in VS 2017 / VS 2019
+## Configuration in Visual Studio
 ### Add Feed
-![MyGet config](http://i67.tinypic.com/of3j10.png)
+![MyGet config](https://raw.githubusercontent.com/StefH/System.Linq.Dynamic.Core/master/resources/MyGet-Config.png)
 
 1. Click the wheel
 2. Add a new feed
@@ -13,7 +13,7 @@ CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Micro
 ### Use Feed to select NuGet
 Now you can use the preview NuGet in your application
 
-![MyGet Use](http://i64.tinypic.com/1zxnr09.png)
+![MyGet Use](https://raw.githubusercontent.com/StefH/System.Linq.Dynamic.Core/master/resources/MyGet-Use.png)
 
 5. Switch the feed
 6. Select the version you want to use
