@@ -31,9 +31,9 @@ This is the configuration class for System.Linq.Dynamic.Core, which provides the
 
 - `SupportEnumerationsFromSystemNamespace`: Support enumeration-types from the System namespace in mscorlib. An example could be "StringComparison". Default value is true.
 
--  `UseDynamicObjectClassForAnonymousTypes`: Gets or sets a value indicating whether to use dynamic object class for anonymous types. Default value is false.
-
 - `UseParameterizedNamesInDynamicQuery`: Use Parameterized Names in generated dynamic SQL query. Default set to false. See also [entity-framework-dynamic-queries-and-parameterization](See https://github.com/graeme-hill/gblog/blob/master/source_content/articles/2014.139_entity-framework-dynamic-queries-and-parameterization.mkd)
+
+- `RenameEmptyParameterExpressionNames`: Prevents any System.Linq.Expressions.ParameterExpression.Name value from being empty by substituting a random 16 character word. Default value is false.
 
 This can be used like:
 ``` c#
