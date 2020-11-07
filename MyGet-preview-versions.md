@@ -1,3 +1,9 @@
+# Information
+
+This is not supported anymore...
+
+***
+
 # MyGet
 CI builds for `System.Linq.Dynamic.Core`, `EntityFramework.DynamicLinq` & `Microsoft.EntityFrameworkCore.DynamicLinq` are available at this feed: https://www.myget.org/F/system-linq-dynamic-core/api/v3/index.json 
 
