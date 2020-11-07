@@ -1,1 +1,2 @@
-Welcome to the System.Linq.Dynamic.Core wiki!
+Wiki / Documentation moved to https://dynamic-linq.net/overview.
+
